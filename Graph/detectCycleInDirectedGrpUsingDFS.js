@@ -25,15 +25,15 @@ function detectCycleUsingDFSInDirectedGraph(graph){
             
         }
         isPathVisited[node] = false
+        return false
     }
 
-    visited[0] = true
-    isPathVisited[0] = true 
-
     for(let start=0; start < graph.length; start++){
-        visited[start] = true
-        isPathVisited[start] = true 
-        if(DFS(start)) return true
+        if(!visited[start]){
+          visited[start] = true
+          isPathVisited[start] = true 
+          if(DFS(start)) return true
+        }
     }
 
     return false 
